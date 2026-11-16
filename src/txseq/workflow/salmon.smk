@@ -355,17 +355,17 @@ rule tximeta:
     shell:
         """
         {{
-            Rscript {params.script} \
-                   --index_name={params.txseq_salmon_index_name} \
+            Rscript {params.script:q} \
+                   --index_name={params.txseq_salmon_index_name:q} \
                    --salmondir=salmon.dir \
-                   --transcripts={params.transcript_path} \
-                   --geneset={params.geneset_path} \
-                   --organism={params.tximeta_organism} \
-                   --genomeversion={params.tximeta_genome} \
-                   --release={params.tximeta_release} \
-                   --samples={params.samples} \
-                   --outfile={output} 
-        }} > {log} 2>&1
+                   --transcripts={params.transcript_path:q} \
+                   --geneset={params.geneset_path:q} \
+                   --organism={params.tximeta_organism:q} \
+                   --genomeversion={params.tximeta_genome:q} \
+                   --release={params.tximeta_release:q} \
+                   --samples={params.samples:q} \
+                   --outfile={output:q} 
+        }} > {log:q} 2>&1
         """
 
 # --------------------- Get transcript info --------------------------- #
