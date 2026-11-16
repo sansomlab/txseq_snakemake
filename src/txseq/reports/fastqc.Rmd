@@ -243,7 +243,7 @@ sdl$Duplication_Level <- factor(as.character(sdl$Duplication_Level),
 
 plot_sdl <- function(sdl, sequences)
     {
-gp <- ggplot(sdl, aes(x=Duplication_Level,y=.data[[sequences]]
+gp <- ggplot(sdl, aes(x=Duplication_Level,y=.data[[sequences]],
                              group=sample_id, 
                              color=.data[[plot_color]]))
 gp <- gp + geom_line(alpha=0.75) + geom_point(size=2, alpha=0.75)
