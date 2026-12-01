@@ -92,10 +92,10 @@ S = T.samples(sample_tsv = config.get("samples"),
 def fastq_input(sample_id):
     sample = S.samples[sample_id]
     if sample.paired:
-        fastq_input = "-1 " + ",".join(sample.fastq["read1"]) +\
-                      " -2 " + ",".join(sample.fastq["read2"])
+        fastq_input = "-1 " + " ".join(sample.fastq["read1"]) +\
+                      " -2 " + " ".join(sample.fastq["read2"])
     else:
-        fastq_input = "-r " + ",".join(sample.fastq["read1"])
+        fastq_input = "-r " + " ".join(sample.fastq["read1"])
     return(fastq_input)
 
 
